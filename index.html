@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Probabilidad y Estadística</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js para los gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Probabilidad y Estadística</h1>
+        <nav>
+            <button class="nav-btn active" data-target="stats">Estadística</button>
+            <button class="nav-btn" data-target="sets">Conjuntos</button>
+            <button class="nav-btn" data-target="prob">Probabilidad</button>
+            <button class="nav-btn" data-target="combo">Combinatoria</button>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Sección Estadística -->
+        <section id="stats" class="module active">
+            <h2>Estadística Descriptiva</h2>
+            <div class="input-group">
+                <label>Ingresa tus datos (mínimo 20 recomendados):</label>
+                <textarea id="dataInput" placeholder="Ej: 23, 45, 12, 67, ..."></textarea>
+                <div class="controls">
+                    <button id="calcStatsBtn"> Calcular Todo</button>
+                    <button id="genRandomBtn"> Generar 20 Aleatorios</button>
+                    <button id="clearBtn"> Limpiar</button>
+                </div>
+            </div>
+
+            <div id="resultsArea" class="hidden">
+                <div class="stats-summary">
+                    <h3>Medidas de Tendencia y Dispersión</h3>
+                    <ul>
+                        <li>Media: <span id="mean"></span></li>
+                        <li>Mediana: <span id="median"></span></li>
+                        <li>Moda: <span id="mode"></span></li>
+                        <li>Mínimo: <span id="min"></span></li>
+                        <li>Máximo: <span id="max"></span></li>
+                        <li>Rango: <span id="range"></span></li>
+                    </ul>
+                </div>
+
+                <h3>Tabla de Frecuencias (Sturges)</h3>
+                <div class="table-scroll">
+                    <table id="freqTable">
+                        <thead>
+                            <tr>
+                                <th>Intervalo</th>
+                                <th>Xi</th>
+                                <th>fi</th>
+                                <th>Fi</th>
+                                <th>fr</th>
+                                <th>Fr</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div class="charts-grid">
+                    <div class="chart-container"><h3>Histograma</h3><canvas id="histogramChart"></canvas></div>
+                    <div class="chart-container"><h3>Polígono de Frecuencias</h3><canvas id="polygonChart"></canvas></div>
+                    <div class="chart-container"><h3>Ojiva</h3><canvas id="ogiveChart"></canvas></div>
+                    <div class="chart-container"><h3>Diagrama de Pareto</h3><canvas id="paretoChart"></canvas></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección Conjuntos -->
+        <section id="sets" class="module">
+            <h2>Operaciones con Conjuntos</h2>
+            <div class="input-group">
+                <label>Conjunto A (separados por comas):</label>
+                <input type="text" id="setA" placeholder="A, B, C, D">
+                <label>Conjunto B (separados por comas):</label>
+                <input type="text" id="setB" placeholder="C, D, E, F">
+                <button id="calcSetsBtn">⚡ Operar</button>
+            </div>
+            <div id="setsResults" class="results-box hidden">
+                <p><strong>Unión (A ∪ B):</strong> <span id="resUnion"></span></p>
+                <p><strong>Intersección (A ∩ B):</strong> <span id="resIntersection"></span></p>
+                <p><strong>Diferencia (A - B):</strong> <span id="resDiffAB"></span></p>
+                <p><strong>Diferencia (B - A):</strong> <span id="resDiffBA"></span></p>
+            </div>
+        </section>
+
+        <!-- Sección Probabilidad -->
+        <section id="prob" class="module">
+            <h2>Probabilidad y Regla Multiplicativa</h2>
+            <div class="sub-module">
+                <h3>Probabilidad Simple</h3>
+                <div class="input-inline">
+                    <input type="number" id="probFav" placeholder="Favorables">
+                    <span>/</span>
+                    <input type="number" id="probTotal" placeholder="Total">
+                    <button id="calcProbBtn">Calcular</button>
+                </div>
+                <p class="res-text">Resultado: <span id="probResult">-</span></p>
+            </div>
+
+            <div class="sub-module">
+                <h3>Diagrama de Árbol (Regla Multiplicativa)</h3>
+                <div class="input-inline">
+                    <label>Niveles:</label>
+                    <input type="number" id="treeLevels" value="2" min="1" max="3">
+                    <label>Ramas:</label>
+                    <input type="number" id="treeBranches" value="2" min="2" max="3">
+                    <button id="drawTreeBtn">Generar Árbol</button>
+                </div>
+                <canvas id="treeCanvas" width="800" height="400"></canvas>
+            </div>
+        </section>
+
+        <!-- Sección Combinatoria -->
+        <section id="combo" class="module">
+            <h2>Permutaciones y Combinaciones</h2>
+            <div class="input-inline">
+                <input type="number" id="comboN" placeholder="n (total)">
+                <input type="number" id="comboR" placeholder="r (selección)">
+            </div>
+            <div class="controls">
+                <button id="calcPermBtn">P(n, r)</button>
+                <button id="calcCombBtn">C(n, r)</button>
+            </div>
+            <div id="comboResults" class="results-box hidden">
+                <p id="permResult"></p>
+                <p id="combResult"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Desarrollado para el curso de Estadística &copy; 2024</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
